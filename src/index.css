@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  body {
+    @apply antialiased font-sans bg-gray-50 text-gray-900 transition-colors duration-200;
+  }
+  
+  /* Dark mode configurations */
+  .dark body {
+    @apply bg-[#0f172a] text-slate-100;
+  }
+}
+
+/* Custom Scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full;
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-slate-700;
+}
+
+/* Checkbox visual custom styles */
+input[type="checkbox"] {
+  @apply cursor-pointer accent-indigo-600;
+}
+
+/* Glassmorphism card helper */
+.glass-panel {
+  @apply bg-white/80 backdrop-blur-md border border-slate-200/80 shadow-sm;
+}
+.dark .glass-panel {
+  @apply bg-slate-800/85 backdrop-blur-md border-slate-700/80 shadow-lg;
+}
